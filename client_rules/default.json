@@ -1,0 +1,29 @@
+{
+  "_comment": "Default rules. column_mapping translates real CSV headers → internal canonical names.",
+
+  "rate_tolerance_pct": 0.0,
+  "hours_tolerance": 0.0,
+  "overbilling_tolerance": 0.0,
+
+  "column_mapping": {
+    "billing": {
+      "employee_id": "employee_id",
+      "project_id":  "project",
+      "hours_billed": "hours_billed",
+      "billed_rate":  "rate_charged"
+    },
+    "contracts": {
+      "project_id":    "project",
+      "contract_rate": "rate_per_hour",
+      "max_hours":     "max_hours_per_week"
+    },
+    "timesheet": {
+      "employee_id":   "employee_id",
+      "employee_name": "employee_name",
+      "project_id":    "project",
+      "hours_worked":  "hours_worked"
+    }
+  },
+
+  "contract_join_keys": ["project_id"]
+}

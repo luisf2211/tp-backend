@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      target: production
+    container_name: billing_validation_api
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - CLIENT_RULES_DIR=client_rules
+      - DEFAULT_CLIENT_ID=default
+    volumes:
+      # Mount client_rules so you can add new clients without rebuilding
+      - ./client_rules:/app/client_rules:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
